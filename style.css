@@ -29,3 +29,28 @@
 .profile-art{height:390px}.profile-frame{width:min(330px,78%);height:350px;position:relative;z-index:1;overflow:hidden;border-radius:46% 46% 18px 18px;border:1px solid #ffffff35;box-shadow:0 24px 70px #0009;background:#17213b}.profile-frame img{width:100%;height:100%;object-fit:cover;object-position:center 24%;display:block}.profile-art .orb{width:360px;height:330px}.profile-art .f1{left:-4px;top:48px}.profile-art .f2{right:-4px;bottom:42px}
 @media(max-width:800px){.profile-art{height:340px}.profile-frame{height:310px;width:275px}}
 @media(max-width:600px){.profile-art{height:300px;transform:none}.profile-frame{height:275px;width:245px}.profile-art .f1{left:0;top:25px}.profile-art .f2{right:0;bottom:18px}}
+
+
+/* Subtle section and card animations */
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+@keyframes softFloat { 0%,100% { transform:translateY(0) rotate(-30deg); } 50% { transform:translateY(-10px) rotate(-30deg); } }
+@keyframes cardFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+.hero > div:first-child { animation:fadeUp .8s ease both; }
+.hero-art { animation:fadeUp .9s .12s ease both; }
+.hero-art .orb { animation:softFloat 7s ease-in-out infinite; }
+.stats > div { transition:transform .3s ease, color .3s ease; }
+.stats > div:hover { transform:translateY(-5px); }
+.skill-grid article, .project, .restore-project, .restore-details, .timeline article { transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.skill-grid article:hover, .project:hover, .restore-project:hover, .restore-details:hover { transform:translateY(-6px); border-color:#a78bfa70; box-shadow:0 18px 45px #0003; }
+.btn { transition:transform .25s ease, box-shadow .25s ease, filter .25s ease; }
+.btn:hover { transform:translateY(-3px); box-shadow:0 10px 28px #8059e855; filter:brightness(1.08); }
+.main-shot img, .gallery img, .restore-comparison img { transition:transform .5s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.project:hover .main-shot img, .restore-project:hover .restore-comparison img { transform:scale(1.035); }
+.reveal-ready .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal-ready .reveal.is-visible { opacity:1; transform:translateY(0); }
+.reveal-ready .reveal-stagger > * { opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.reveal-ready .reveal-stagger.is-visible > * { opacity:1; transform:translateY(0); }
+.reveal-ready .reveal-stagger.is-visible > *:nth-child(2) { transition-delay:.08s; }
+.reveal-ready .reveal-stagger.is-visible > *:nth-child(3) { transition-delay:.16s; }
+.reveal-ready .reveal-stagger.is-visible > *:nth-child(4) { transition-delay:.24s; }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } .reveal-ready .reveal,.reveal-ready .reveal-stagger > * { opacity:1; transform:none; } }
